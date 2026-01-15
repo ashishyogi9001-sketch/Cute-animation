@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me? ❤️</title>
+    <style>
+        :root {
+            --bg-color: #fffafb;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --accent-pink: #ff8fb1;
+            --no-gray: #eeeeee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 380px;
+            padding: 50px 30px;
+            border-radius: 35px;
+            box-shadow: 0 15px 45px rgba(255, 143, 177, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gif-wrapper {
+            width: 100%;
+            height: 230px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .gif-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #yesBtn {
+            background-color: var(--accent-pink);
+            color: white;
+            z-index: 5;
+        }
+
+        #noBtn {
+            background-color: var(--no-gray);
+            color: #757575;
+            position: absolute;
+            left: 195px;
+            transition: 0.15s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #success-content {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Heart rain effect */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 25px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainCard">
+        <!-- Initial Question View  -->
+        <div id="question-content">
+            <div class="gif-wrapper">
+                <!-- Bear GIF -->
+                <div class="tenor-gif-embed" data-postid="5069234710605121085" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/kristigocouple2024-gif-5069234710605121085">Kristigocouple2024 GIF</a>from <a href="https://tenor.com/search/kristigocouple2024-gifs">Kristigocouple2024 GIFs</a></div> 
+            </div>
+            <h1>Do you love me?</h1>
+            <div class="btn-group">
+                <button class="btn" id="yesBtn">Yes</button>
+                <button class="btn" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Success View  -->
+        <div id="success-content" class="hidden">
+            <div class="gif-wrapper">
+                <!-- Happy/Celebrating Hugging Bears GIF -->
+                <div class="tenor-gif-embed" data-postid="4931412049723616980" data-share-method="host"
+                    data-aspect-ratio="0.986547" data-width="100%"><a
+                        href="https://tenor.com/view/milk-and-mocha-gif-4931412049723616980">Milk And Mocha
+                        Sticker</a>from <a href="https://tenor.com/search/milk+and+mocha-stickers">Milk And Mocha
+                        Stickers</a>
+                </div>
+            </div>
+            <h1 style="color: #ff4d6d;">I knew it! 🥰</h1>
+        </div>
+    </div>
+
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionContent = document.getElementById('question-content');
+        const successContent = document.getElementById('success-content');
+
+        /**
+         * The "Runaway" logic for the No button:
+         * Teleports to a random location when approached.
+         */
+        const teleport = () => {
+            const margin = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+            const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+
+            const randomX = Math.floor(Math.random() * (maxX - margin) + margin);
+            const randomY = Math.floor(Math.random() * (maxY - margin) + margin);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            noBtn.style.zIndex = '1000';
+        };
+
+        // Desktop hover
+        noBtn.addEventListener('mouseover', teleport);
+
+        // Mobile touch (moves before they can click)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            teleport();
+        });
+
+        /**
+         * Yes Button Logic:
+         * Shows the hidden success state and triggers heart animation.
+         */
+        yesBtn.addEventListener('click', () => {
+            questionContent.classList.add('hidden');
+            successContent.classList.remove('hidden');
+            noBtn.style.display = 'none';
+
+            // Start heart rain celebration
+            setInterval(spawnHeart, 150);
+        });
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const emojis = ['❤️', '💖', '💝', '💕', '✨'];
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+
+</html>
